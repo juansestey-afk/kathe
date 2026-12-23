@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>Para Kathe ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100dvh;
+            width: 100%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            overflow-y: auto;
+            padding: max(14px, env(safe-area-inset-top)) 14px max(24px, env(safe-area-inset-bottom)) 14px;
+            position: relative;
+        }
+
+        /* Corazones flotantes de fondo */
+        .bg-hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .heart-float {
+            position: fixed;
+            bottom: -40px;
+            color: rgba(255, 255, 255, 0.8);
+            animation: floatUp linear forwards;
+            will-change: transform, opacity;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.9);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(-110dvh) rotate(360deg) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Tarjeta principal para celular */
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            max-width: 480px;
+            width: 100%;
+            border-radius: 24px;
+            padding: 24px 18px;
+            box-shadow: 0 16px 38px rgba(232, 67, 147, 0.25);
+            text-align: center;
+            z-index: 10;
+            border: 2px solid rgba(255, 255, 255, 0.85);
+        }
+
+        @media (min-width: 480px) {
+            .card {
+                padding: 34px 28px;
+                border-radius: 28px;
+            }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #d63031;
+            font-size: clamp(2.05rem, 8vw, 2.65rem);
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .letter-text {
+            color: #444;
+            font-size: clamp(0.92rem, 3.9vw, 1rem);
+            line-height: 1.65;
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .letter-text p {
+            margin-bottom: 11px;
+        }
+
+        .question {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(1.7rem, 7vw, 2.2rem);
+            line-height: 1.2;
+            color: #e84393;
+            font-weight: 700;
+            margin: 16px 0 22px;
+        }
+
+        /* Botones */
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+            min-height: 54px;
+            position: relative;
+        }
+
+        button {
+            padding: 12px 26px;
+            font-size: clamp(0.98rem, 4vw, 1.1rem);
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            user-select: none;
+            touch-action: manipulation;
+        }
+
+        #btn-si {
+            background: linear-gradient(45deg, #ff4757, #ff6b81);
+            color: white;
+            box-shadow: 0 8px 20px rgba(255, 71, 87, 0.38);
+            z-index: 15;
+            transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+
+        #btn-no {
+            background: #e4e8ee;
+            color: #4b5563;
+            box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
+            z-index: 25;
+            transition: left 0.28s cubic-bezier(0.22, 1, 0.36, 1), top 0.28s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s ease;
+            white-space: nowrap;
+            max-width: calc(100vw - 24px);
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Muñeco de amor con movimiento */
+        .bear-stage {
+            margin: 6px auto 14px;
+            width: 160px;
+            height: 160px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: bearFloatSwing 2.2s ease-in-out infinite;
+            transform-origin: center bottom;
+            will-change: transform;
+        }
+
+        @keyframes bearFloatSwing {
+            0%, 100% {
+                transform: translateY(0px) rotate(-5deg);
+            }
+            50% {
+                transform: translateY(-10px) rotate(5deg);
+            }
+        }
+
+        .heart-beat {
+            transform-origin: 100px 140px;
+            animation: heartBeatAnim 0.8s ease-in-out infinite;
+        }
+
+        @keyframes heartBeatAnim {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.16);
+            }
+        }
+
+        .arm-left {
+            transform-origin: 65px 145px;
+            animation: armHugLeft 0.8s ease-in-out infinite;
+        }
+
+        .arm-right {
+            transform-origin: 135px 145px;
+            animation: armHugRight 0.8s ease-in-out infinite;
+        }
+
+        @keyframes armHugLeft {
+            0%, 100% {
+                transform: rotate(-16deg);
+            }
+            50% {
+                transform: rotate(-4deg) translateX(2px);
+            }
+        }
+
+        @keyframes armHugRight {
+            0%, 100% {
+                transform: rotate(16deg);
+            }
+            50% {
+                transform: rotate(4deg) translateX(-2px);
+            }
+        }
+
+        .success-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: clamp(2rem, 7.8vw, 2.55rem);
+            color: #d63031;
+            margin-bottom: 10px;
+            line-height: 1.15;
+        }
+
+        .success-msg {
+            color: #2f3542;
+            font-size: clamp(0.94rem, 3.9vw, 1.05rem);
+            line-height: 1.65;
+            margin-bottom: 18px;
+        }
+
+        .redirect-note {
+            font-size: 0.86rem;
+            color: #e84393;
+            font-weight: 600;
+            margin-bottom: 14px;
+        }
+
+        .btn-whatsapp-manual {
+            display: inline-block;
+            background: #25d366;
+            color: #fff;
+            text-decoration: none;
+            padding: 11px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.92rem;
+            box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-hearts" id="bg-hearts"></div>
+
+    <!-- Carta principal -->
+    <div class="card" id="letter-card">
+        <h1>Para Katherine Paola  Cantor Bello ✨</h1>
+
+        <div class="letter-text">  
+            <p>Créeme yo tampoco tenía planeado enamorarme de ti... No estaba buscando a nadie, ni siquiera tenia ganas de volver a ilusionarme. Pero llegaste tú...  y sin darte cuenta, me encontré esperando tus mensajes, sonriendo al pensar en ti y deseando que los dias a tu lado duraran un poquito más. </p>
+            <p>Perdóname si sentí demasiado en tan poco tiempo. Pero hacía tanto que nadie me hacía sentir lo que tú lograste despertar en mí...   Que mientras tu apenas empezabas a conocerme, yo ya tenía miedo de perderte ❤️ </p>
+            <p>Por eso hoy quiero volver a intentarlo contigo, desde el cariño más real...</p>
+        </div>
+
+        <div class="question">Kathe,miniña pechichonaaa, ¿quieres volver a ser mi novia? 💖</div>
+
+        <div class="buttons-container">
+            <button id="btn-si">¡Sí, quiero! 😍</button>
+            <button id="btn-no">No 🙈</button>
+        </div>
+    </div>
+
+    <!-- Pantalla al presionar SÍ -->
+    <div class="card hidden" id="success-card">
+        <div class="bear-stage">
+            <svg width="155" height="155" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                <!-- Orejas -->
+                <circle cx="55" cy="55" r="24" fill="#c68642"/>
+                <circle cx="55" cy="55" r="13" fill="#f1c27d"/>
+                <circle cx="145" cy="55" r="24" fill="#c68642"/>
+                <circle cx="145" cy="55" r="13" fill="#f1c27d"/>
+                <!-- Cabeza -->
+                <circle cx="100" cy="95" r="55" fill="#d99b52"/>
+                <!-- Hocico -->
+                <ellipse cx="100" cy="108" rx="22" ry="16" fill="#f8d5a3"/>
+                <ellipse cx="100" cy="101" rx="8" ry="5" fill="#4a2c11"/>
+                <!-- Ojos felices -->
+                <path d="M 72 82 Q 80 72 88 82" stroke="#4a2c11" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <path d="M 112 82 Q 120 72 128 82" stroke="#4a2c11" stroke-width="4" fill="none" stroke-linecap="round"/>
+                <!-- Mejillas -->
+                <ellipse cx="66" cy="96" rx="9" ry="5" fill="#ff7675" opacity="0.75"/>
+                <ellipse cx="134" cy="96" rx="9" ry="5" fill="#ff7675" opacity="0.75"/>
+                <!-- Sonrisa -->
+                <path d="M 92 113 Q 100 122 108 113" stroke="#4a2c11" stroke-width="3" fill="none" stroke-linecap="round"/>
+                <!-- Cuerpo -->
+                <ellipse cx="100" cy="160" rx="45" ry="35" fill="#c68642"/>
+                <!-- Corazón latiendo -->
+                <g class="heart-beat">
+                    <path d="M100 175 C100 175 60 148 60 126 C60 113 70 105 81 105 C90 105 97 111 100 118 C103 111 110 105 119 105 C130 105 140 113 140 126 C140 148 100 175 100 175 Z" fill="#ff4757"/>
+                </g>
+                <!-- Patitas abrazando -->
+                <g class="arm-left">
+                    <ellipse cx="65" cy="145" rx="15" ry="10" fill="#d99b52"/>
+                </g>
+                <g class="arm-right">
+                    <ellipse cx="135" cy="145" rx="15" ry="10" fill="#d99b52"/>
+                </g>
+            </svg>
+        </div>
+
+        <h2 class="success-title">¡Sabía que dirías que sí! 🥰❤️</h2>
+        <p class="success-msg">
+            Me haces la persona más feliz del mundo Kathe. Gracias por regalarme esta nueva oportunidad llena de cariño, sonrisas y momentos bonitos juntos. ✨🌹💕
+        </p>
+        <p class="redirect-note">Te llevo a WhatsApp para enviarme tu respuesta... 💌</p>
+        <a id="wa-link" class="btn-whatsapp-manual" href="#" target="_blank" rel="noopener noreferrer">Enviar mi respuesta por WhatsApp 💚</a>
+    </div>
+
+    <script>
+        // Cambia este número por el tuyo (Código de país + número, sin espacios ni '+')
+        const numeroWhatsApp = "573012988064";
+        const mensajeWhatsApp = "¡Hola! Leí tu carta tan bonita y mi respuesta es SÍ, ¡acepto volver a ser tu novia! ❤️🥰✨";
+        const urlWhatsApp = `https://wa.me/${numeroWhatsApp}?text=${encodeURIComponent(mensajeWhatsApp)}`;
+
+        const btnSi = document.getElementById('btn-si');
+        const btnNo = document.getElementById('btn-no');
+        const letterCard = document.getElementById('letter-card');
+        const successCard = document.getElementById('success-card');
+        const waLink = document.getElementById('wa-link');
+
+        waLink.href = urlWhatsApp;
+
+        // Frases exactas solicitadas + toques tiernos
+        const frasesNo = [
+            "¿estás segura? 🥺💔",
+            "piénsalo bien 🤔💭✨",
+            "di que sí, por favor 🙏❤️🥺",
+            "no acepto un no 😜💕🙈",
+            "anda niña bonita 🌸😍💖",
+            "una más 🧸💘✨",
+            "Shii mi Kathe🧸 🙈"
+        ];
+
+        let indiceFrase = 0;
+        let rotacionActual = 0;
+
+        let ultimoMovimiento = 0;
+
+        function rodarYCambiarNo(e) {
+            if (e) {
+                e.preventDefault();
+                e.stopPropagation();
+            }
+
+            // Evita que touchstart + pointerdown + click muevan el botón 3 veces seguidas
+            const ahora = Date.now();
+            if (ahora - ultimoMovimiento < 180) {
+                return;
+            }
+            ultimoMovimiento = ahora;
+
+            btnNo.textContent = frasesNo[indiceFrase];
+            indiceFrase = (indiceFrase + 1) % frasesNo.length;
+
+            // Agrandar sutilmente el botón "Sí" sin que se salga
+            const escalaSi = parseFloat(btnSi.getAttribute('data-scale')) || 1;
+            const nuevaEscalaSi = Math.min(escalaSi + 0.04, 1.25);
+            btnSi.style.transform = `scale(${nuevaEscalaSi})`;
+            btnSi.setAttribute('data-scale', nuevaEscalaSi);
+
+            // Rango seguro garantizado dentro de la pantalla del celular
+            const anchoPantalla = document.documentElement.clientWidth || window.innerWidth;
+            const limiteX = Math.min(85, Math.floor((anchoPantalla - 150) / 2));
+
+            const randomX = Math.floor((Math.random() * 3 - 1) * Math.max(35, limiteX));
+            const randomY = Math.floor(-110 + Math.random() * 170); // entre -120px y +50px
+
+            rotacionActual += (Math.random() > 0.5 ? 1 : -1) * 14;
+
+            btnNo.style.transform = `translate(${randomX}px, ${randomY}px) rotate(${rotacionActual}deg)`;
+        }
+
+        btnNo.addEventListener('pointerdown', rodarYCambiarNo);
+        btnNo.addEventListener('touchstart', rodarYCambiarNo, { passive: false });
+        btnNo.addEventListener('mouseover', rodarYCambiarNo);
+        btnNo.addEventListener('click', rodarYCambiarNo);
+
+        btnSi.addEventListener('click', () => {
+            letterCard.classList.add('hidden');
+            btnNo.classList.add('hidden');
+            successCard.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            
+        });
+
+        function crearCorazonesFondo() {
+            const contenedor = document.getElementById('bg-hearts');
+            const iconos = ['❤️', '💖', '💕', '🌸', '✨', '🥰'];
+
+            setInterval(() => {
+                const corazon = document.createElement('div');
+                corazon.classList.add('heart-float');
+                corazon.innerText = iconos[Math.floor(Math.random() * iconos.length)];
+                corazon.style.left = `${Math.random() * 90 + 2}vw`;
+                corazon.style.fontSize = `${Math.random() * 14 + 14}px`;
+                corazon.style.animationDuration = `${Math.random() * 3.5 + 4}s`;
+
+                contenedor.appendChild(corazon);
+
+                setTimeout(() => {
+                    corazon.remove();
+                }, 8000);
+            }, 500);
+        }
+
+        crearCorazonesFondo();
+    </script>
+</body>
+</html>
